@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Raj — Backend &amp; AI Engineer | .NET, React, Agentic AI</title>
+<meta name="description" content="Harsh Raj is a backend and AI engineer building REST APIs with ASP.NET Core and React, and exploring generative & agentic AI, prompt engineering, and LangChain. Project Engineer at Wipro Technologies.">
+<meta name="keywords" content="Harsh Raj, backend developer, ASP.NET Core developer, React developer, generative AI, agentic AI, prompt engineering, LangChain, full stack developer, Wipro">
+<meta name="author" content="Harsh Raj">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://harshraj.dev/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harsh Raj — Backend & AI Engineer">
+<meta property="og:description" content="Backend engineer (.NET, React, SQL) building toward generative & agentic AI — prompt engineering, LangChain, and intelligent workflows.">
+<meta property="og:url" content="https://harshraj.dev/">
+<meta property="og:image" content="https://harshraj.dev/og-image.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harsh Raj — Backend & AI Engineer">
+<meta name="twitter:description" content="Backend engineer (.NET, React, SQL) building toward generative & agentic AI — prompt engineering, LangChain, and intelligent workflows.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B0D12'/%3E%3Ctext x='50' y='68' font-size='56' font-family='monospace' fill='%237C8CF8' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+
+<!-- Structured data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Harsh Raj",
+  "jobTitle": "Project Engineer",
+  "worksFor": { "@type": "Organization", "name": "Wipro Technologies" },
+  "url": "https://harshraj.dev/",
+  "sameAs": [
+    "https://www.linkedin.com/in/harsh-raj-a16690215/",
+    "https://github.com/harshraj9060"
+  ],
+  "knowsAbout": ["ASP.NET Core", "React.js", "Generative AI", "Agentic AI", "Prompt Engineering", "LangChain", "REST APIs", "SQL Server"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:            #0B0D12;
+  --bg-soft:       #11141B;
+  --surface:       #161A23;
+  --surface-line:  #232934;
+  --text:          #E7E9EE;
+  --text-muted:    #8A91A3;
+  --text-faint:    #5B6275;
+  --accent:        #7C8CF8;   /* electric indigo - primary signal */
+  --accent-soft:   rgba(124,140,248,0.12);
+  --accent-2:      #4ADE9A;   /* mint - reserved for AI/agentic tags only */
+  --accent-2-soft: rgba(74,222,154,0.12);
+  --warn:          #F0A857;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --max-w: 1080px;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+@media (prefers-color-scheme: light){ :root{ /* dark-only by design */ } }
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; display:block; }
+section{ position:relative; }
+
+.wrap{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* ============ BACKGROUND AMBIENCE ============ */
+.bg-grid{
+  position:fixed; inset:0; z-index:-2;
+  background-image:
+    linear-gradient(rgba(124,140,248,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,140,248,0.045) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 0%, transparent 75%);
+}
+.bg-orb{
+  position:fixed; z-index:-1; border-radius:50%;
+  filter:blur(80px); opacity:0.35; pointer-events:none;
+}
+.bg-orb.one{ width:420px; height:420px; top:-120px; left:-100px; background:var(--accent); }
+.bg-orb.two{ width:380px; height:380px; top:30%; right:-140px; background:var(--accent-2); opacity:0.18; }
+
+/* ============ NAV ============ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  backdrop-filter:blur(14px) saturate(140%);
+  background:rgba(11,13,18,0.72);
+  border-bottom:1px solid var(--surface-line);
+}
+nav{
+  max-width:var(--max-w); margin:0 auto; padding:16px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{
+  font-family:var(--font-mono); font-weight:600; font-size:1rem; color:var(--text);
+  display:flex; align-items:center; gap:8px;
+}
+.logo .dot{ color:var(--accent); }
+.nav-links{ display:flex; gap:28px; list-style:none; }
+.nav-links a{
+  font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted);
+  letter-spacing:0.02em; transition:color 0.2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px;
+  background:var(--accent); transition:width 0.25s;
+}
+.nav-links a:hover{ color:var(--text); }
+.nav-links a:hover::after{ width:100%; }
+.nav-cta{
+  font-family:var(--font-mono); font-size:0.8rem; padding:8px 16px;
+  border:1px solid var(--accent); border-radius:8px; color:var(--accent) !important;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover{ background:var(--accent); color:var(--bg) !important; }
+
+.menu-toggle{ display:none; background:none; border:none; cursor:pointer; padding:8px; z-index:101; }
+.menu-toggle span{ display:block; width:22px; height:2px; background:var(--text); margin:5px 0; transition:0.3s; }
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh; display:flex; align-items:center;
+  padding-top:90px; padding-bottom:60px;
+}
+.hero-grid{
+  display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  width:100%;
+}
+.eyebrow{
+  font-family:var(--font-mono); font-size:0.8rem; color:var(--accent);
+  letter-spacing:0.08em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:20px;
+}
+.eyebrow .pulse{
+  width:7px; height:7px; border-radius:50%; background:var(--accent-2);
+  box-shadow:0 0 0 0 rgba(74,222,154,0.5);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(74,222,154,0.5); }
+  70%{ box-shadow:0 0 0 8px rgba(74,222,154,0); }
+  100%{ box-shadow:0 0 0 0 rgba(74,222,154,0); }
+}
+h1.hero-title{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(2.4rem, 5vw, 3.6rem); line-height:1.08;
+  margin-bottom:18px; letter-spacing:-0.01em;
+}
+h1.hero-title .grad{
+  background:linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero-desc{
+  color:var(--text-muted); font-size:1.05rem; max-width:520px; margin-bottom:30px;
+}
+.hero-desc strong{ color:var(--text); font-weight:600; }
+.hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px; }
+.btn{
+  font-family:var(--font-mono); font-size:0.85rem; padding:13px 24px;
+  border-radius:9px; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+  cursor:pointer; border:1px solid transparent;
+}
+.btn-primary{ background:var(--accent); color:var(--bg); font-weight:600; }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(124,140,248,0.5); }
+.btn-ghost{ border-color:var(--surface-line); color:var(--text); }
+.btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+.hero-stats{ display:flex; gap:32px; }
+.stat .num{ font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--text); }
+.stat .label{ font-size:0.78rem; color:var(--text-faint); font-family:var(--font-mono); }
+
+/* Terminal signature element */
+.terminal{
+  background:var(--surface); border:1px solid var(--surface-line);
+  border-radius:var(--radius); overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+}
+.term-bar{
+  display:flex; align-items:center; gap:8px; padding:12px 16px;
+  background:var(--bg-soft); border-bottom:1px solid var(--surface-line);
+}
+.term-dot{ width:10px; height:10px; border-radius:50%; }
+.term-dot.r{ background:#FF5F57; } .term-dot.y{ background:#FEBC2E; } .term-dot.g{ background:#28C840; }
+.term-title{ margin-left:8px; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-faint); }
+.term-body{
+  padding:22px 20px; font-family:var(--font-mono); font-size:0.85rem;
+  min-height:230px; color:var(--text-muted);
+}
+.term-body .line{ margin-bottom:8px; white-space:pre-wrap; }
+.term-body .prompt{ color:var(--accent-2); }
+.term-body .key{ color:var(--accent); }
+.term-body .out{ color:var(--text); }
+.caret{
+  display:inline-block; width:7px; height:1em; background:var(--accent);
+  vertical-align:text-bottom; animation:blink 1s step-end infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+/* ============ SECTION HEADINGS ============ */
+.section{ padding:110px 0; }
+.section-head{ margin-bottom:48px; }
+.section-tag{
+  font-family:var(--font-mono); font-size:0.78rem; color:var(--accent);
+  letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px; display:block;
+}
+.section-title{
+  font-family:var(--font-display); font-size:clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight:700; letter-spacing:-0.01em;
+}
+.section-sub{ color:var(--text-muted); margin-top:10px; max-width:560px; }
+
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ============ ABOUT ============ */
+.about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start; }
+.about-text p{ color:var(--text-muted); margin-bottom:16px; }
+.about-text p strong{ color:var(--text); font-weight:600; }
+.about-card{
+  background:var(--surface); border:1px solid var(--surface-line); border-radius:var(--radius);
+  padding:26px; font-family:var(--font-mono); font-size:0.85rem;
+}
+.about-card .row{ display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px dashed var(--surface-line); }
+.about-card .row:last-child{ border-bottom:none; }
+.about-card .k{ color:var(--text-faint); }
+.about-card .v{ color:var(--text); text-align:right; }
+
+/* ============ SKILLS ============ */
+.skill-groups{ display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+.skill-card{
+  background:var(--surface); border:1px solid var(--surface-line); border-radius:var(--radius);
+  padding:24px; transition:border-color 0.25s, transform 0.25s;
+}
+.skill-card:hover{ border-color:var(--accent); transform:translateY(-3px); }
+.skill-card.featured{
+  border-color:var(--accent-2); background:linear-gradient(160deg, rgba(74,222,154,0.08), var(--surface) 60%);
+  grid-column: 1 / -1;
+}
+.skill-card.core{
+  border-color:rgba(124,140,248,0.45);
+  background:linear-gradient(160deg, var(--accent-soft), var(--surface) 65%);
+}
+.skill-card.core:hover{ border-color:var(--accent); }
+.core-tag{
+  font-family:var(--font-mono); font-size:0.62rem; font-weight:500; text-transform:uppercase;
+  letter-spacing:0.06em; color:var(--accent); background:var(--accent-soft);
+  border:1px solid rgba(124,140,248,0.4); border-radius:99px; padding:3px 9px;
+  margin-left:8px; vertical-align:middle;
+}
+.pill.core-pill{
+  background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600;
+}
+.skill-card h3{
+  font-family:var(--font-display); font-size:1.02rem; margin-bottom:14px;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.skill-card.featured h3{ color:var(--accent-2); }
+.skill-card h3 .ic{ font-family:var(--font-mono); font-size:0.85rem; opacity:0.7; }
+.pill-row{ display:flex; flex-wrap:wrap; gap:8px; }
+.pill{
+  font-family:var(--font-mono); font-size:0.78rem; padding:6px 12px;
+  border-radius:99px; background:var(--bg-soft); border:1px solid var(--surface-line);
+  color:var(--text-muted);
+}
+.skill-card.featured .pill{
+  background:var(--accent-2-soft); border-color:rgba(74,222,154,0.35); color:var(--text);
+}
+
+/* ============ EXPERIENCE ============ */
+.timeline{ position:relative; padding-left:32px; }
+.timeline::before{
+  content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--surface-line);
+}
+.tl-item{ position:relative; padding-bottom:46px; }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-dot{
+  position:absolute; left:-32px; top:4px; width:13px; height:13px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--accent);
+}
+.tl-item.past .tl-dot{ border-color:var(--text-faint); }
+.tl-date{ font-family:var(--font-mono); font-size:0.78rem; color:var(--accent); margin-bottom:6px; display:block; }
+.tl-item.past .tl-date{ color:var(--text-faint); }
+.tl-role{ font-family:var(--font-display); font-size:1.2rem; font-weight:600; margin-bottom:2px; }
+.tl-org{ color:var(--text-muted); font-size:0.92rem; margin-bottom:14px; }
+.tl-list{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+.tl-list li{ color:var(--text-muted); font-size:0.93rem; padding-left:18px; position:relative; }
+.tl-list li::before{ content:'›'; position:absolute; left:0; color:var(--accent); }
+
+/* ============ PROJECTS ============ */
+.project-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:22px; }
+.projects-more{ text-align:center; margin-top:34px; }
+.project-card{
+  background:var(--surface); border:1px solid var(--surface-line); border-radius:var(--radius);
+  padding:28px; display:flex; flex-direction:column; transition:transform 0.25s, border-color 0.25s;
+  position:relative; overflow:hidden;
+}
+.project-card::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform:scaleX(0); transform-origin:left; transition:transform 0.4s;
+}
+.project-card:hover::before{ transform:scaleX(1); }
+.project-card:hover{ transform:translateY(-4px); border-color:var(--surface-line); }
+.project-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+.project-title{ font-family:var(--font-display); font-size:1.15rem; font-weight:600; }
+.project-date{ font-family:var(--font-mono); font-size:0.72rem; color:var(--text-faint); }
+.project-stack{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+.project-stack span{ font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); background:var(--accent-soft); padding:3px 9px; border-radius:6px; }
+.project-list{ list-style:none; color:var(--text-muted); font-size:0.9rem; flex:1; }
+.project-list li{ margin-bottom:8px; padding-left:16px; position:relative; }
+.project-list li::before{ content:'—'; position:absolute; left:0; color:var(--text-faint); }
+
+/* ============ CERTS + EDUCATION ============ */
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:50px; }
+.cert-list{ display:flex; flex-direction:column; gap:14px; }
+.cert-item{
+  display:flex; align-items:center; gap:14px; background:var(--surface);
+  border:1px solid var(--surface-line); border-radius:var(--radius-sm); padding:16px 18px;
+  transition:border-color 0.2s;
+}
+.cert-item:hover{ border-color:var(--accent); }
+.cert-badge{
+  width:36px; height:36px; border-radius:8px; background:var(--accent-soft); color:var(--accent);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:600; flex-shrink:0;
+}
+.cert-name{ font-weight:500; font-size:0.94rem; }
+
+.edu-item{ background:var(--surface); border:1px solid var(--surface-line); border-radius:var(--radius); padding:22px; margin-bottom:16px; }
+.edu-item .deg{ font-family:var(--font-display); font-weight:600; font-size:1.05rem; margin-bottom:4px; }
+.edu-item .sch{ color:var(--text-muted); font-size:0.9rem; margin-bottom:8px; }
+.edu-item .meta{ font-family:var(--font-mono); font-size:0.78rem; color:var(--accent); }
+
+/* ============ CONTACT ============ */
+.contact{
+  background:linear-gradient(160deg, var(--surface), var(--bg-soft));
+  border:1px solid var(--surface-line); border-radius:24px;
+  padding:60px 40px; text-align:center;
+}
+.contact h2{ font-family:var(--font-display); font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:14px; }
+.contact p{ color:var(--text-muted); margin-bottom:30px; }
+.contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+footer{ text-align:center; padding:40px 0 30px; color:var(--text-faint); font-family:var(--font-mono); font-size:0.78rem; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 860px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .about-grid, .split{ grid-template-columns:1fr; }
+  .skill-groups{ grid-template-columns:1fr; }
+  .project-grid{ grid-template-columns:1fr; }
+  .terminal{ order:-1; }
+}
+@media (max-width: 720px){
+  .nav-links{
+    position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px);
+    background:var(--bg-soft); flex-direction:column; padding:100px 32px 32px;
+    transform:translateX(100%); transition:transform 0.3s ease; border-left:1px solid var(--surface-line);
+    gap:26px;
+  }
+  .nav-links.open{ transform:translateX(0); }
+  .menu-toggle{ display:block; }
+  .nav-cta{ display:none; }
+  .hero{ padding-top:110px; }
+  .hero-stats{ gap:22px; flex-wrap:wrap; }
+}
+@media (max-width: 480px){
+  .section{ padding:70px 0; }
+  .hero-actions .btn{ flex:1; justify-content:center; }
+}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-orb one" aria-hidden="true"></div>
+<div class="bg-orb two" aria-hidden="true"></div>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><span class="dot">&gt;</span> harsh<span class="dot">_</span>raj</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span> Open to full-time, part-time &amp; freelance work</span>
+        <h1 class="hero-title"><span class="grad"></span>Harsh Raj</span>.</h1>
+        <p class="hero-desc">Project Engineer at <strong>Wipro Technologies</strong>, shipping production APIs with <strong>ASP.NET Core</strong> and <strong>React</strong> — now extending that backend craft into <strong>generative &amp; agentic AI</strong>, prompt engineering, and LangChain-powered workflows.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View projects →</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          <a href="resume_harsh.pdf" target="_blank" rel="noopener" class="btn btn-ghost">↓ Resume</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="num">8+</div><div class="label">REST APIs shipped</div></div>
+          <div class="stat"><div class="num">20+</div><div class="label">Queries optimized</div></div>
+          <div class="stat"><div class="num">8.02</div><div class="label">CGPA / 10</div></div>
+        </div>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Terminal animation introducing Harsh Raj">
+        <div class="term-bar">
+          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+          <span class="term-title">harsh@wipro — zsh</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">01 · About</span>
+        <h2 class="section-title">From REST APIs to reasoning systems</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a backend-leaning full-stack engineer who likes systems that are <strong>predictable, fast, and well-architected</strong> — and lately, systems that can reason and act on their own. At Wipro's Microsoft Practice, I build enterprise applications on <strong>ASP.NET Core</strong> and <strong>React.js</strong>, hosted on <strong>Azure</strong>.</p>
+          <p>I'm actively extending that foundation into <strong>generative and agentic AI</strong> — designing prompts, building tool-using agents, and chaining LLM workflows with <strong>LangChain</strong> — because the next generation of backend systems won't just serve data, they'll make decisions with it.</p>
+          <p>Outside of client work, I'm usually deep in a side project, sharpening data structures on LeetCode, or reading up on the latest agent architectures.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="row"><span class="k">Role</span><span class="v">Project Engineer, AECS</span></div>
+          <div class="row"><span class="k">Company</span><span class="v">Wipro Technologies</span></div>
+          <div class="row"><span class="k">Focus</span><span class="v">.NET · React · Agentic AI</span></div>
+          <div class="row"><span class="k">Based in</span><span class="v">India</span></div>
+          <div class="row"><span class="k">Education</span><span class="v">B.Tech CSE, Graphic Era University</span></div>
+          <div class="row"><span class="k">Status</span><span class="v">Open: full-time, part-time, freelance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">02 · Skills</span>
+        <h2 class="section-title">Toolkit</h2>
+        <p class="section-sub">Core strength in <strong style="color:var(--text)">.NET (C#, ASP.NET Core)</strong> and <strong style="color:var(--text)">React.js</strong>, paired with a growing AI engineering toolkit.</p>
+      </div>
+      <div class="skill-groups">
+
+        <div class="skill-card featured reveal">
+          <h3><span class="ic">◆</span> AI Engineering</h3>
+          <div class="pill-row">
+            <span class="pill">Generative AI</span>
+            <span class="pill">Agentic AI</span>
+            <span class="pill">Prompt Engineering</span>
+            <span class="pill">LLM Workflows</span>
+            <span class="pill">LangChain</span>
+          </div>
+        </div>
+
+        <div class="skill-card core reveal">
+          <h3><span class="ic">{ }</span> Backend <span class="core-tag">core stack</span></h3>
+          <div class="pill-row">
+            <span class="pill core-pill">C#</span><span class="pill core-pill">ASP.NET Core</span><span class="pill core-pill">REST APIs</span>
+            <span class="pill">Entity Framework Core</span><span class="pill">LINQ</span><span class="pill">C++ (basics)</span>
+          </div>
+        </div>
+
+        <div class="skill-card core reveal">
+          <h3><span class="ic">◧</span> Frontend <span class="core-tag">core stack</span></h3>
+          <div class="pill-row">
+            <span class="pill core-pill">React.js</span><span class="pill">JavaScript (ES6+)</span><span class="pill">HTML5</span><span class="pill">CSS3</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="ic">▤</span> Database</h3>
+          <div class="pill-row">
+            <span class="pill">Microsoft SQL Server</span><span class="pill">MySQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="ic">☁</span> Cloud &amp; Tools</h3>
+          <div class="pill-row">
+            <span class="pill">Azure App Services</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Visual Studio</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <h3><span class="ic">∑</span> Core Concepts</h3>
+          <div class="pill-row">
+            <span class="pill">OOP</span><span class="pill">DSA</span><span class="pill">DBMS</span><span class="pill">Operating Systems</span>
+            <span class="pill">Computer Networks</span><span class="pill">SOLID Principles</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">03 · Experience</span>
+        <h2 class="section-title">Where I've built things</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="tl-dot"></span>
+          <span class="tl-date">Mar 2025 — Present</span>
+          <div class="tl-role">Project Engineer — AECS</div>
+          <div class="tl-org">Wipro Technologies · Microsoft Practice, Industry Cloud &amp; Digital</div>
+          <ul class="tl-list">
+            <li>Engineered enterprise-grade applications using ASP.NET Core, React.js and Azure App Services to support internal business operations.</li>
+            <li>Architected and developed 8+ production REST APIs, improving backend modularity, maintainability and workflow efficiency.</li>
+            <li>Optimized 20+ SQL queries, stored procedures and indexing strategies, improving data retrieval performance and reducing response latency.</li>
+            <li>Implemented secure authentication, authorization and role-based access control, while contributing in Agile sprints and Git-driven code reviews.</li>
+          </ul>
+        </div>
+        <div class="tl-item past reveal">
+          <span class="tl-dot"></span>
+          <span class="tl-date">Sep 2023 — Oct 2023</span>
+          <div class="tl-role">Web Developer Intern</div>
+          <div class="tl-org">Business Web Solutions</div>
+          <ul class="tl-list">
+            <li>Developed responsive user interfaces using HTML5, CSS3 and JavaScript.</li>
+            <li>Collaborated with developers to enhance application usability and front-end performance.</li>
+            <li>Worked on website maintenance, bug fixing and UI optimization activities.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">04 · Projects</span>
+        <h2 class="section-title">Things I've shipped</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-top">
+            <span class="project-title">The Auction House</span>
+          </div>
+          <div class="project-stack">
+            <span>React.js</span><span>ASP.NET Core</span><span>SQL Server</span>
+          </div>
+          <ul class="project-list">
+            <li>Full-stack auction platform with secure user management, listings and bidding workflows.</li>
+            <li>REST APIs built with layered architecture and repository patterns.</li>
+            <li>Relational schema design with optimized SQL Server queries.</li>
+            <li>Unit tests covering core business logic for reliability.</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <span class="project-title">Event Management System</span>
+            <span class="project-date">Apr 2025</span>
+          </div>
+          <div class="project-stack">
+            <span>React.js</span><span>ASP.NET Core</span><span>SQL Server</span>
+          </div>
+          <ul class="project-list">
+            <li>Secure, scalable platform with a modular React frontend and ASP.NET Core API backend.</li>
+            <li>6+ REST APIs for event creation, registration, scheduling and management.</li>
+            <li>SQL Server schema design with full CRUD data persistence.</li>
+            <li>Layered architecture and TDD practices for maintainable code.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="projects-more reveal">
+        <a href="https://github.com/harshraj9060?tab=repositories" target="_blank" rel="noopener" class="btn btn-ghost">Explore more projects on GitHub →</a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="certifications">
+    <div class="wrap split">
+      <div>
+        <div class="section-head reveal">
+          <span class="section-tag">05 · Certifications</span>
+          <h2 class="section-title">Verified knowledge</h2>
+        </div>
+        <div class="cert-list">
+          <div class="cert-item reveal"><span class="cert-badge">AZ</span><span class="cert-name">Microsoft Azure Fundamentals (AZ-900)</span></div>
+          <div class="cert-item reveal"><span class="cert-badge">GH</span><span class="cert-name">GitHub Foundations</span></div>
+          <div class="cert-item reveal"><span class="cert-badge">GH</span><span class="cert-name">GitHub Copilot</span></div>
+          <div class="cert-item reveal"><span class="cert-badge">50</span><span class="cert-name">Top SQL 50 Badge — LeetCode</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-head reveal">
+          <span class="section-tag">06 · Education</span>
+          <h2 class="section-title">Academic record</h2>
+        </div>
+        <div class="edu-item reveal">
+          <div class="deg">Bachelor of Technology — Computer Science &amp; Engineering</div>
+          <div class="sch">Graphic Era University</div>
+          <div class="meta">2020 – 2024 · CGPA 8.02/10</div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="deg">Senior Secondary (Science)</div>
+          <div class="sch">Kendriya Vidyalaya, Patna</div>
+          <div class="meta">2019 · 78.83%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>Let's build something intelligent.</h2>
+        <p>Open to backend and AI engineering roles, freelance projects, or just a good conversation about agentic systems.</p>
+        <div class="contact-links">
+          <a href="mailto:rajh2067@gmail.com" class="btn btn-primary">✉ rajh2067@gmail.com</a>
+          <a href="tel:+919065001847" class="btn btn-ghost">📞 +91-9065001847</a>
+          <a href="https://www.linkedin.com/in/harsh-raj-a16690215/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+          <a href="https://github.com/harshraj9060" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+          <a href="resume_harsh.pdf" target="_blank" rel="noopener" class="btn btn-ghost">↓ Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Designed & Built by Harsh Raj — 2026 — Greater Noida, India</div>
+</footer>
+
+<script>
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', false);
+}));
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Scroll reveal
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+if (reduceMotion) {
+  revealEls.forEach(el => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+}
+
+// Terminal typing animation
+const termBody = document.getElementById('termBody');
+const script = [
+  { type: 'cmd', text: '$ whoami' },
+  { type: 'out', text: 'harsh.raj — backend & AI engineer' },
+  { type: 'cmd', text: '$ stack --list' },
+  { type: 'out', text: 'C# · ASP.NET Core · React.js · SQL Server' },
+  { type: 'cmd', text: '$ learning --now' },
+  { type: 'out', text: 'Generative AI · Agentic AI · Prompt Engineering · LangChain' },
+  { type: 'cmd', text: '$ status' },
+  { type: 'out', text: '✓ shipping production APIs at Wipro' }
+];
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function typeTerminal() {
+  if (reduceMotion) {
+    termBody.innerHTML = script.map(l => {
+      if (l.type === 'cmd') return `<div class="line"><span class="prompt">➜</span> <span class="key">${escapeHtml(l.text.replace('$ ',''))}</span></div>`;
+      return `<div class="line out">${escapeHtml(l.text)}</div>`;
+    }).join('');
+    return;
+  }
+  for (const line of script) {
+    const div = document.createElement('div');
+    div.className = 'line';
+    termBody.appendChild(div);
+    if (line.type === 'cmd') {
+      const cmdText = line.text.replace('$ ', '');
+      let html = '<span class="prompt">➜</span> <span class="key">';
+      div.innerHTML = html + '</span>';
+      const keySpan = div.querySelector('.key');
+      for (let i = 0; i < cmdText.length; i++) {
+        keySpan.textContent += cmdText[i];
+        await new Promise(r => setTimeout(r, 28));
+      }
+      await new Promise(r => setTimeout(r, 200));
+    } else {
+      div.classList.add('out');
+      div.textContent = line.text;
+      await new Promise(r => setTimeout(r, 380));
+    }
+  }
+  const caret = document.createElement('span');
+  caret.className = 'caret';
+  termBody.appendChild(caret);
+}
+typeTerminal();
+</script>
+
+</body>
+</html>
